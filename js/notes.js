@@ -102,7 +102,7 @@ const N = {
     sum:'Looking for a software or ML/AI internship.',
     html:`<span class="lab">the wish</span><h2>Summer 2027</h2>
       <p>Looking for an internship in <b>software or ML/AI</b>. Ottawa, Toronto, anywhere in Canada, or US/remote.</p>
-      <div class="btns"><button class="btn" data-addr="elvya.ane@gmail.com" type="button"><span>elvya.ane@gmail.com</span> · copy</button><button class="btn" data-addr="eane091@uottawa.ca" type="button"><span>eane091@uottawa.ca</span> · copy</button><a class="btn ghost" href="https://github.com/ElvyaAne" target="_blank" rel="noopener">GitHub ↗</a></div>`}
+      <div class="btns"><button class="btn" data-addr="elvya.ane@gmail.com" type="button"><span>elvya.ane@gmail.com</span> · copy</button><button class="btn" data-addr="eane091@uottawa.ca" type="button"><span>eane091@uottawa.ca</span> · copy</button><a class="btn ghost" href="https://github.com/ElvyaAne" target="_blank" rel="noopener">GitHub ↗</a><a class="btn ghost" href="https://www.linkedin.com/in/elvya-ane/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn ghost" href="https://devpost.com/elvya-ane" target="_blank" rel="noopener">Devpost ↗</a></div>`}
 };
 const E = [
   ['me','uottawa','where I study'],
