@@ -128,6 +128,18 @@ const E = [
   ['gdg','hacks','builders find builders']
 ];
 const ids = Object.keys(N);
+// star categories: each gets its own shade of blue; the constellation nav doubles as the legend
+const CATS = {
+  projects:{label:'Projects', c:'#4fc6ff'},
+  hackathons:{label:'Hackathons', c:'#8ef5e2'},
+  school:{label:'School', c:'#94adff'},
+  clubs:{label:'Clubs', c:'#4f7dff'},
+  practice:{label:'Practice', c:'#cfe8ff'},
+  next:{label:'Next', c:'#ddd3ff'}
+};
+const CAT = {uottawa:'school', classmark:'projects', goal:'projects', book:'projects', viralens:'projects', tenshi:'projects', volu:'projects', web:'projects',
+  leet:'practice', gdg:'clubs', hacks:'hackathons', hth:'hackathons', htv:'hackathons', intern:'next'};
+let filt = null;
 
 const stage = document.getElementById('stage'), svg = document.getElementById('links');
 const mobile = () => matchMedia('(max-width:980px)').matches;
@@ -146,6 +158,7 @@ ids.forEach((id, i) => {
   b.type = 'button'; b.className = 'star' + (n.big ? ' big' : '') + (n.proj ? ' proj' : ''); b.dataset.id = id;
   b.innerHTML = `<span class="dot"></span><span class="lbl">${n.name}</span>`;
   b.setAttribute('aria-label', `Open ${n.name}`);
+  if (CAT[id]) b.style.setProperty('--c', CATS[CAT[id]].c);
   stage.appendChild(b); btns[id] = b;
   B[id] = {x:0, y:0, vx:0, vy:0, hx:0, hy:0, ph:Math.random()*6.28};
   b.addEventListener('pointerdown', e => {
@@ -190,10 +203,10 @@ function place(first){
 }
 function neighbors(id){ const s = new Set([id]); E.forEach(([a,b]) => { if (a===id) s.add(b); if (b===id) s.add(a); }); return s; }
 function focus(){
-  const f = hoverId, nb = f ? neighbors(f) : null;
-  stage.classList.toggle('focus', !!f);
-  ids.forEach(id => btns[id].classList.toggle('dim', !!f && !nb.has(id)));
-  lines.forEach(({a,b,l}) => { l.classList.toggle('hot', (f||active)===a || (f||active)===b); l.classList.toggle('dim', !!f && a!==f && b!==f); });
+  const f = hoverId, nb = f ? neighbors(f) : null, off = id => f ? !nb.has(id) : !!filt && CAT[id] !== filt;
+  stage.classList.toggle('focus', !!f || !!filt);
+  ids.forEach(id => btns[id].classList.toggle('dim', off(id)));
+  lines.forEach(({a,b,l}) => { l.classList.toggle('hot', !filt && ((f||active)===a || (f||active)===b)); l.classList.toggle('dim', f ? (a!==f && b!==f) : !!filt && (off(a) || off(b))); });
 }
 function hot(){ focus(); }
 function refresh(){
@@ -432,8 +445,8 @@ sky.addEventListener('click', e => {
 if (!reduce) setInterval(() => { if (!document.hidden) shoot(Math.random()*W*.7, Math.random()*H*.3); }, 4200);
 
 
-document.getElementById('catalogue').innerHTML = ids.map((id,i) => `<li data-id="${id}" tabindex="0"><span class="des">EA·${String(i).padStart(2,'0')}</span><span class="nm">${N[id].name}</span><span class="ds">${N[id].sum}</span><span class="st">${N[id].type} · ${N[id].status}</span></li>`).join('');
-document.getElementById('catalogue').addEventListener('click', e => { const li = e.target.closest('li'); if (li){ visit(li.dataset.id, true); stage.scrollIntoView({behavior:reduce?'auto':'smooth', block:'center'}); } });
+document.getElementById('catalogue').innerHTML = ids.map((id,i) => `<li data-id="${id}" tabindex="0"><span class="des"><i style="background:${CAT[id] ? CATS[CAT[id]].c : '#ffffff'}"></i>EA·${String(i).padStart(2,'0')}</span><span class="nm">${N[id].name}</span><span class="ds">${N[id].sum}</span><span class="st">${N[id].type} · ${N[id].status}</span></li>`).join('');
+document.getElementById('catalogue').addEventListener('click', e => { const li = e.target.closest('li'); if (li){ view('sky'); visit(li.dataset.id, true); stage.scrollIntoView({behavior:reduce?'auto':'smooth', block:'center'}); } });
 document.getElementById('catalogue').addEventListener('keydown', e => { if (e.key==='Enter'){ const li = e.target.closest('li'); if (li) li.click(); } });
 
 
@@ -472,6 +485,7 @@ if (pshelf){
     if (ph) info.querySelectorAll('.pgal-ph').forEach(b => b.onclick = () => lightbox(ph, +b.dataset.k, b));
     info.querySelector('.pback').onclick = close;
     info.querySelector('.psky').onclick = () => {
+      view('sky');
       if (mobile()){ visit(id); return; }
       stage.scrollIntoView({behavior:reduce?'auto':'smooth', block:'center'});
       setTimeout(() => visit(id, true), reduce ? 0 : 550);
@@ -534,6 +548,31 @@ if (pshelf){
   function toggle(i, kb){ if (openI === i) close(); else { if (openI >= 0) close(); open(i, kb); } }
   addEventListener('keydown', e => { if (e.key === 'Escape' && openI >= 0) close(); });
 }
+
+
+const cnav = document.getElementById('cnav'), skyview = document.getElementById('skyview'), projview = document.getElementById('projview');
+const count = k => ids.filter(id => CAT[id] === k).length;
+cnav.innerHTML = `<button type="button" data-v="sky" aria-pressed="true"><i></i>All stars <b>${ids.length}</b></button>`
+  + `<button type="button" class="pj" data-v="projects" style="--c:${CATS.projects.c}" aria-pressed="false"><i></i>Projects <b>${count('projects')}</b></button><span class="sep" aria-hidden="true"></span>`
+  + Object.keys(CATS).filter(k => k !== 'projects').map(k => `<button type="button" data-f="${k}" style="--c:${CATS[k].c}" aria-pressed="false"><i></i>${CATS[k].label} <b>${count(k)}</b></button>`).join('');
+let cur = 'sky';
+function mark(){ cnav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v ? b.dataset.v === cur && !(cur === 'sky' && filt) : b.dataset.f === filt && cur === 'sky'))); }
+function view(v){
+  if (v === cur) return;
+  cur = v; skyview.hidden = v !== 'sky'; projview.hidden = v !== 'projects';
+  size(); if (v === 'sky') place(false);
+  mark();
+  if (!reduce) (v === 'sky' ? skyview : projview).animate([{opacity:0, transform:'translateY(14px)'},{opacity:1, transform:'none'}], {duration:500, easing:'cubic-bezier(.2,.8,.2,1)'});
+}
+cnav.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.v){ filt = null; view(b.dataset.v); focus(); mark(); return; }
+  filt = filt === b.dataset.f ? null : b.dataset.f; view('sky'); focus(); mark();
+});
+function toProjects(){ view('projects'); sky.scrollIntoView({behavior:reduce?'auto':'smooth'}); }
+document.querySelectorAll('a[href="#projects"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toProjects(); history.replaceState(null, '', '#projects'); }));
+document.querySelectorAll('a[href="#constellation"]').forEach(a => a.addEventListener('click', () => view('sky')));
+if (location.hash === '#projects') view('projects');
 
 
 const fmt = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit',hour12:false});
