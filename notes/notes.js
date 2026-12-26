@@ -46,17 +46,18 @@ const SEASON = {fall:0, winter:1, summer:2};
 const parseTerm = t => { const m = String(t||'').match(/year\s*(\d+)\s*[-–·,]?\s*(fall|winter|summer)/i); return m ? {y:+m[1], s:m[2][0].toUpperCase() + m[2].slice(1).toLowerCase()} : null; };
 const termLabel = t => { const p = parseTerm(t); return p ? `Year ${p.y} · ${p.s}` : String(t||''); };
 // Library: each term is a shelf, each course a book with its code on the spine. Opening a book shows my commentary.
-const TONE = {ITI:'#1f5f73', MAT:'#2c3f82', ENG:'#5b3b78', ESP:'#8a4b3c', PSY:'#7a3c62', CSI:'#2b6b5c'};
+// Shades of the site's night sky, from deep dusk to haze blue.
+const TONE = {MAT:'#1e4266', ITI:'#2b5d8c', CSI:'#173554', ENG:'#4f84b8', ESP:'#3a6c9b', PSY:'#5f8fbf'};
 const hash = s => [...String(s)].reduce((h, c) => (h*31 + c.charCodeAt(0)) >>> 0, 7);
 const latest = c => (c.comments || []).slice().sort((a, b) => String(b.date||'').localeCompare(String(a.date||'')))[0];
 const book = c => { const h = hash(c.id), e = latest(c), len = (c.comments||[]).reduce((n, x) => n + String(x.text||'').length, 0);
-  const tone = TONE[String(c.code||'').split(/\s/)[0].toUpperCase()] || '#35507a';
+  const tone = TONE[String(c.code||'').split(/\s/)[0].toUpperCase()] || '#2b5d8c';
   return `<li class="slot"><button class="book" type="button" aria-expanded="false" aria-controls="open-${esc(c.id)}" data-id="${esc(c.id)}"
     data-css="--tone:${tone};--h:${86 + h % 15}%;--w:${Math.round(58 + Math.min(30, len/22))}px;--tilt:${h % 9 === 0 ? -4 : 0}deg">
     <span class="band"></span><span class="spine">${esc(c.code)}</span><span class="band b2"></span><span class="mk">✦</span>
     <span class="sr">${esc(c.name)}${e ? ', open for my commentary' : ''}</span></button></li>`; };
 const opened = c => { const e = latest(c), ds = c.documents || [];
-  return `<div class="open" id="open-${esc(c.id)}" role="region" aria-label="${esc(c.code)} commentary" hidden data-css="--tone:${(TONE[String(c.code||'').split(/\s/)[0].toUpperCase()] || '#35507a')}">
+  return `<div class="open" id="open-${esc(c.id)}" role="region" aria-label="${esc(c.code)} commentary" hidden data-css="--tone:${(TONE[String(c.code||'').split(/\s/)[0].toUpperCase()] || '#2b5d8c')}">
     <div class="pg l"><span class="code">${esc(c.code)}</span><h3>${esc(c.name)}</h3><span class="term">${esc(termLabel(c.term))}</span>
       <p class="bl">${inline(c.blurb)}</p>
       <span class="meta">${ds.length ? plural(ds.length, 'document') : 'no documents'}</span>
