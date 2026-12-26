@@ -62,7 +62,7 @@ const opened = c => { const e = latest(c), ds = c.documents || [];
       <p class="bl">${inline(c.blurb)}</p>
       <span class="meta">${ds.length ? plural(ds.length, 'document') : 'no documents'}</span>
       <a class="go" href="course.html?c=${encodeURIComponent(c.id)}">Read the notes →</a></div>
-    <div class="pg r"><span class="lab">my commentary</span>${e ? `${e.title ? `<h4>${esc(e.title)}</h4>` : ''}${paras(e.text)}` : '<p class="empty">Nothing written yet.</p>'}
+    <div class="pg r"><span class="lab">my commentary</span>${e ? `${e.title ? `<h4>${esc(e.title)}</h4>` : ''}${paras(e.text)}` : '<p class="empty">My commentary on this one is coming soon.</p>'}
       ${e && e.date ? `<span class="when">${fmtDate(e.date)}</span>` : ''}</div>
     <button class="shut" type="button" aria-label="Close book">×</button></div>`; };
 const shelf = (cs, plate) => `<div class="case"><ol class="books">${cs.map(book).join('')}<li class="end" aria-hidden="true"></li></ol>

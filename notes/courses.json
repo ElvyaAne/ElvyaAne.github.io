@@ -1,7 +1,7 @@
 {
   "upcoming": [
     {
-      "term": "Year 2 - Fall",
+      "term": "Year 2 - Winter",
       "note": "To be continued…"
     }
   ],
@@ -274,6 +274,51 @@
           "note": "7 pages: lecture notes and midterm/exam summary sheets (5 MB)."
         }
       ]
+    },
+    {
+      "id": "csi2110",
+      "code": "CSI 2110",
+      "name": "Data Structures and Algorithms",
+      "term": "Year 2 - Fall",
+      "blurb": "Trees, hashing, sorting, graphs and string matching, with a first look at complexity.",
+      "comments": [],
+      "documents": []
+    },
+    {
+      "id": "mat2771",
+      "code": "MAT 2771",
+      "name": "Introduction to Probability",
+      "term": "Year 2 - Fall",
+      "blurb": "Probability axioms, random variables and distributions, up to the central limit theorem. Taken in French (Introduction aux probabilités).",
+      "comments": [],
+      "documents": []
+    },
+    {
+      "id": "mat2522",
+      "code": "MAT 2522",
+      "name": "Multivariable Calculus",
+      "term": "Year 2 - Fall",
+      "blurb": "Derivatives as linear maps, multiple integrals, and the theorems of Green, Stokes and Gauss. Taken in French (Calcul différentiel de plusieurs variables).",
+      "comments": [],
+      "documents": []
+    },
+    {
+      "id": "mat2541",
+      "code": "MAT 2541",
+      "name": "Honours Linear Algebra",
+      "term": "Year 2 - Fall",
+      "blurb": "Vector spaces, linear maps, inner products and diagonalization, with every result proved. Taken in French (Algèbre linéaire spécialisée).",
+      "comments": [],
+      "documents": []
+    },
+    {
+      "id": "ceg2536",
+      "code": "CEG 2536",
+      "name": "Computer Architecture I",
+      "term": "Year 2 - Fall",
+      "blurb": "Designing a computer for a given instruction set: register transfers, the CPU, memory and I/O. Taken in French (Architecture des ordinateurs I).",
+      "comments": [],
+      "documents": []
     }
   ]
 }
