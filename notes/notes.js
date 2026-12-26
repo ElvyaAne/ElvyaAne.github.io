@@ -45,12 +45,27 @@ function load(){
 const SEASON = {fall:0, winter:1, summer:2};
 const parseTerm = t => { const m = String(t||'').match(/year\s*(\d+)\s*[-–·,]?\s*(fall|winter|summer)/i); return m ? {y:+m[1], s:m[2][0].toUpperCase() + m[2].slice(1).toLowerCase()} : null; };
 const termLabel = t => { const p = parseTerm(t); return p ? `Year ${p.y} · ${p.s}` : String(t||''); };
-const card = c => `<li><a class="course" href="course.html?c=${encodeURIComponent(c.id)}">
-    <span class="top"><span class="code">${esc(c.code)}</span><span class="term">${esc(termLabel(c.term))}</span></span>
-    <span class="nm">${esc(c.name)}</span>
-    <p class="bl">${inline(c.blurb)}</p>
-    <span class="meta"><span>${plural((c.comments||[]).length, 'comment')}</span><span>${plural((c.documents||[]).length, 'document')}</span></span>
-  </a></li>`;
+// Library: each term is a shelf, each course a book with its code on the spine. Opening a book shows my commentary.
+const TONE = {ITI:'#1f5f73', MAT:'#2c3f82', ENG:'#5b3b78', ESP:'#8a4b3c', PSY:'#7a3c62', CSI:'#2b6b5c'};
+const hash = s => [...String(s)].reduce((h, c) => (h*31 + c.charCodeAt(0)) >>> 0, 7);
+const latest = c => (c.comments || []).slice().sort((a, b) => String(b.date||'').localeCompare(String(a.date||'')))[0];
+const book = c => { const h = hash(c.id), e = latest(c), len = (c.comments||[]).reduce((n, x) => n + String(x.text||'').length, 0);
+  const tone = TONE[String(c.code||'').split(/\s/)[0].toUpperCase()] || '#35507a';
+  return `<li class="slot"><button class="book" type="button" aria-expanded="false" aria-controls="open-${esc(c.id)}" data-id="${esc(c.id)}"
+    data-css="--tone:${tone};--h:${86 + h % 15}%;--w:${Math.round(58 + Math.min(30, len/22))}px;--tilt:${h % 9 === 0 ? -4 : 0}deg">
+    <span class="band"></span><span class="spine">${esc(c.code)}</span><span class="band b2"></span><span class="mk">✦</span>
+    <span class="sr">${esc(c.name)}${e ? ', open for my commentary' : ''}</span></button></li>`; };
+const opened = c => { const e = latest(c), ds = c.documents || [];
+  return `<div class="open" id="open-${esc(c.id)}" role="region" aria-label="${esc(c.code)} commentary" hidden data-css="--tone:${(TONE[String(c.code||'').split(/\s/)[0].toUpperCase()] || '#35507a')}">
+    <div class="pg l"><span class="code">${esc(c.code)}</span><h3>${esc(c.name)}</h3><span class="term">${esc(termLabel(c.term))}</span>
+      <p class="bl">${inline(c.blurb)}</p>
+      <span class="meta">${ds.length ? plural(ds.length, 'document') : 'no documents'}</span>
+      <a class="go" href="course.html?c=${encodeURIComponent(c.id)}">Read the notes →</a></div>
+    <div class="pg r"><span class="lab">my commentary</span>${e ? `${e.title ? `<h4>${esc(e.title)}</h4>` : ''}${paras(e.text)}` : '<p class="empty">Nothing written yet.</p>'}
+      ${e && e.date ? `<span class="when">${fmtDate(e.date)}</span>` : ''}</div>
+    <button class="shut" type="button" aria-label="Close book">×</button></div>`; };
+const shelf = (cs, plate) => `<div class="case"><ol class="books">${cs.map(book).join('')}<li class="end" aria-hidden="true"></li></ol>
+  <span class="plate">${plate}</span></div>${cs.map(opened).join('')}`;
 function list(courses){
   const el = $('courses');
   if (!courses.length){ el.innerHTML = '<p class="empty">No courses yet.</p>'; return; }
@@ -58,15 +73,32 @@ function list(courses){
   for (const c of courses){ const p = parseTerm(c.term), k = p ? `${p.y}|${p.s}` : ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(c); }
   const soon = new Map();
   for (const u of courses.upcoming || []){ const p = parseTerm(u.term); if (p){ const k = `${p.y}|${p.s}`; soon.set(k, u.note); if (!groups.has(k)) groups.set(k, []); } }
-  if (groups.size === 1 && groups.has('')){ el.innerHTML = `<ol class="courses">${courses.map(card).join('')}</ol>`; return; }
+  if (groups.size === 1 && groups.has('')){ el.classList.add('library'); el.innerHTML = `<section class="term-group">${shelf(courses, 'Courses')}</section>`; wire(el); return; }
   const order = k => { if (!k) return Infinity; const [y, t] = k.split('|'); return +y*3 + SEASON[t.toLowerCase()]; };
   const keys = [...groups.keys()].sort((a, b) => order(a) - order(b));
-  el.classList.add('timeline');
+  el.classList.add('timeline', 'library');
   el.innerHTML = keys.map(k => { const [y, s] = k.split('|'), cs = groups.get(k);
     const next = !cs.length;
     return `<section class="term-group${next ? ' next' : ''}">
-    <h2 class="term-h">${k ? `<span class="yr">Year ${esc(y)}</span><span class="sn">${esc(s)}</span>` : '<span class="sn">More courses</span>'}${next ? '' : `<span class="ct">${plural(cs.length, 'course')}</span>`}</h2>
-    ${next ? `<p class="tbc">${inline(soon.get(k) || 'To be continued…')}</p>` : `<ol class="courses">${cs.map(card).join('')}</ol>`}</section>`; }).join('');
+    <h2 class="term-h">${k ? `<span class="yr">Year ${esc(y)}</span><span class="sn">${esc(s)}</span>` : '<span class="sn">More courses</span>'}${next ? '' : `<span class="ct">${plural(cs.length, 'book')}</span>`}</h2>
+    ${next ? `<div class="case empty-case"><ol class="books"><li class="ghost"></li><li class="ghost"></li><li class="ghost"></li></ol><p class="tbc">${inline(soon.get(k) || 'To be continued…')}</p></div>`
+      : shelf(cs, k ? `Year ${esc(y)} · ${esc(s)}` : 'More courses')}</section>`; }).join('');
+  wire(el);
+}
+// One book open at a time: it slides off the shelf and its pages unfold under that shelf.
+function wire(el){
+  // CSP blocks inline style attributes, so the per-book colour and size go in through the CSSOM.
+  el.querySelectorAll('[data-css]').forEach(n => n.dataset.css.split(';').forEach(d => { const i = d.indexOf(':'); n.style.setProperty(d.slice(0, i), d.slice(i + 1)); }));
+  const close = () => { el.querySelectorAll('.book[aria-expanded="true"]').forEach(b => { b.setAttribute('aria-expanded', 'false'); $('open-' + b.dataset.id).hidden = true; b.closest('.term-group').classList.remove('reading'); }); };
+  el.addEventListener('click', ev => {
+    const b = ev.target.closest('.book');
+    if (b){ const was = b.getAttribute('aria-expanded') === 'true'; close(); if (was) return;
+      b.setAttribute('aria-expanded', 'true'); b.closest('.term-group').classList.add('reading');
+      const o = $('open-' + b.dataset.id); o.hidden = false;
+      const r = o.getBoundingClientRect(); if (r.bottom > innerHeight) scrollBy({top: Math.min(r.bottom - innerHeight + 24, r.top - 90), behavior: reduce ? 'auto' : 'smooth'}); return; }
+    if (ev.target.closest('.shut')){ const id = ev.target.closest('.open').id.slice(5); close(); el.querySelector(`.book[data-id="${CSS.escape(id)}"]`).focus(); }
+  });
+  addEventListener('keydown', ev => { if (ev.key === 'Escape') close(); });
 }
 
 function course(courses){
