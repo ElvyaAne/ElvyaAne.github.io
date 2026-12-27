@@ -1,4 +1,4 @@
-// Class notes: renders the course list (notes/index.html) and one course (notes/course.html?c=<id>) from notes/courses.json.
+// Class notes: renders the library (notes/index.html, notes/#<id> opens a book) from notes/courses.json. notes/course.html?c=<id> redirects to the book.
 (() => {
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -56,14 +56,19 @@ const book = c => { const h = hash(c.id), e = latest(c), len = (c.comments||[]).
     data-css="--tone:${tone};--h:${86 + h % 15}%;--w:${Math.round(58 + Math.min(30, len/22))}px;--tilt:${h % 9 === 0 ? -4 : 0}deg">
     <span class="band"></span><span class="spine">${esc(c.code)}</span><span class="band b2"></span><span class="mk">✦</span>
     <span class="sr">${esc(c.name)}${e ? ', open for my commentary' : ''}</span></button></li>`; };
-const opened = c => { const e = latest(c), ds = c.documents || [];
-  return `<div class="open" id="open-${esc(c.id)}" role="region" aria-label="${esc(c.code)} commentary" hidden data-css="--tone:${(TONE[String(c.code||'').split(/\s/)[0].toUpperCase()] || '#2b5d8c')}">
+const docs = c => { const ds = c.documents || [];
+  if (!ds.length) return `<p class="empty">${c.docsNote ? inline(c.docsNote) : 'No notes to share for this one yet.'}</p>`;
+  const link = d => esc(safeUrl(d.file || d.url || '#'));
+  // Single pages ("Page 3") become small numbered tabs under the full set, so a long scan doesn't take over the page.
+  const pages = ds.filter(d => /^page\s*\d+$/i.test(d.title || '')), rest = ds.filter(d => !pages.includes(d));
+  return `<ul class="docs">${rest.map(d => `<li><a href="${link(d)}" target="_blank" rel="noopener"><span class="ty">${esc(ext(d))}</span><span class="t">${esc(d.title || d.file || d.url)}${d.note ? `<small>${inline(d.note)}</small>` : ''}</span><span class="ar">↗</span></a></li>`).join('')}</ul>`
+    + (pages.length ? `<p class="pages"><span>pages</span>${pages.map(d => `<a href="${link(d)}" target="_blank" rel="noopener" aria-label="${esc(d.title)}">${esc(d.title.replace(/\D+/g, ''))}</a>`).join('')}</p>` : ''); };
+const opened = c => { const cm = (c.comments || []).slice().sort((a, b) => String(b.date||'').localeCompare(String(a.date||'')));
+  return `<div class="open" id="open-${esc(c.id)}" role="region" aria-label="${esc(c.code)}" hidden data-css="--tone:${(TONE[String(c.code||'').split(/\s/)[0].toUpperCase()] || '#2b5d8c')}">
     <div class="pg l"><span class="code">${esc(c.code)}</span><h3>${esc(c.name)}</h3><span class="term">${esc(termLabel(c.term))}</span>
       <p class="bl">${inline(c.blurb)}</p>
-      <span class="meta">${ds.length ? plural(ds.length, 'document') : 'no documents'}</span>
-      <a class="go" href="course.html?c=${encodeURIComponent(c.id)}">Read the notes →</a></div>
-    <div class="pg r"><span class="lab">my commentary</span>${e ? `${e.title ? `<h4>${esc(e.title)}</h4>` : ''}${paras(e.text)}` : '<p class="empty">My commentary on this one is coming soon.</p>'}
-      ${e && e.date ? `<span class="when">${fmtDate(e.date)}</span>` : ''}</div>
+      <span class="lab">my notes</span>${docs(c)}</div>
+    <div class="pg r"><span class="lab">my commentary</span>${cm.length ? cm.map(e => `<article class="entry">${e.title ? `<h4>${esc(e.title)}</h4>` : ''}${paras(e.text)}${e.date ? `<span class="when">${fmtDate(e.date)}</span>` : ''}</article>`).join('') : '<p class="empty">My commentary on this one is coming soon.</p>'}</div>
     <button class="shut" type="button" aria-label="Close book">×</button></div>`; };
 const shelf = (cs, plate) => `<div class="case"><ol class="books">${cs.map(book).join('')}<li class="end" aria-hidden="true"></li></ol>
   <span class="plate">${plate}</span></div>${cs.map(opened).join('')}`;
@@ -90,13 +95,17 @@ function list(courses){
 function wire(el){
   // CSP blocks inline style attributes, so the per-book colour and size go in through the CSSOM.
   el.querySelectorAll('[data-css]').forEach(n => n.dataset.css.split(';').forEach(d => { const i = d.indexOf(':'); n.style.setProperty(d.slice(0, i), d.slice(i + 1)); }));
-  const close = () => { el.querySelectorAll('.book[aria-expanded="true"]').forEach(b => { b.setAttribute('aria-expanded', 'false'); $('open-' + b.dataset.id).hidden = true; b.closest('.term-group').classList.remove('reading'); }); };
+  const close = () => { el.querySelectorAll('.book[aria-expanded="true"]').forEach(b => { b.setAttribute('aria-expanded', 'false'); $('open-' + b.dataset.id).hidden = true; b.closest('.term-group').classList.remove('reading'); history.replaceState(null, '', location.pathname); }); };
+  const show = (b, scroll) => { b.setAttribute('aria-expanded', 'true'); b.closest('.term-group').classList.add('reading');
+    const o = $('open-' + b.dataset.id); o.hidden = false; history.replaceState(null, '', '#' + b.dataset.id);
+    if (scroll === 'top') o.closest('.term-group').scrollIntoView({block: 'start'});
+    else { const r = o.getBoundingClientRect(); if (r.bottom > innerHeight) scrollBy({top: Math.min(r.bottom - innerHeight + 24, r.top - 90), behavior: reduce ? 'auto' : 'smooth'}); } };
+  const first = decodeURIComponent(location.hash.slice(1)), fb = first && el.querySelector(`.book[data-id="${CSS.escape(first)}"]`);
+  if (fb) show(fb, 'top');
   el.addEventListener('click', ev => {
     const b = ev.target.closest('.book');
     if (b){ const was = b.getAttribute('aria-expanded') === 'true'; close(); if (was) return;
-      b.setAttribute('aria-expanded', 'true'); b.closest('.term-group').classList.add('reading');
-      const o = $('open-' + b.dataset.id); o.hidden = false;
-      const r = o.getBoundingClientRect(); if (r.bottom > innerHeight) scrollBy({top: Math.min(r.bottom - innerHeight + 24, r.top - 90), behavior: reduce ? 'auto' : 'smooth'}); return; }
+      show(b); return; }
     if (ev.target.closest('.shut')){ const id = ev.target.closest('.open').id.slice(5); close(); el.querySelector(`.book[data-id="${CSS.escape(id)}"]`).focus(); }
   });
   addEventListener('keydown', ev => { if (ev.key === 'Escape') close(); });
@@ -104,6 +113,7 @@ function wire(el){
 
 function course(courses){
   const id = new URLSearchParams(location.search).get('c'), c = courses.find(x => x.id === id);
+  if (c){ location.replace('./#' + encodeURIComponent(c.id)); return; }
   if (!c){
     $('cName').textContent = 'Course not found';
     $('cBlurb').innerHTML = 'That course isn\'t in my notes (yet). <a href="./">See all courses</a>.';
