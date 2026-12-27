@@ -8,19 +8,20 @@ const N = {
     html:`<span class="lab">origin star</span><h2>hi, I'm Elvya</h2>
       <p>I study <b>computer science and math at uOttawa</b>, I'm on the Dean's Honour List, and I build things whenever an idea won't leave me alone.</p>
       <p>Favorite kind of night: 2am, deep in a rabbit hole about space or math, three monitors glowing.</p>
-      <dl class="kv"><dt>studying</dt><dd>CS + Math, co-op</dd><dt>latest</dt><dd>won at Hack the Valley 11 with Tenshi</dd><dt>next</dt><dd>summer 2027 internship</dd></dl>`},
+      <dl class="kv"><dt>studying</dt><dd>CS + Math, co-op</dd><dt>latest</dt><dd>2nd place at Hack the Valley 11 with Tenshi</dd><dt>next</dt><dd>summer 2027 internship</dd></dl>`},
   uottawa:{name:'uOttawa', d:[30,24], m:[24,28], type:'school', status:'Dean’s list',
     sum:'CS + Math, co-op program, CGPA 8.82/10, Dean’s Honour List.',
     html:`<span class="lab">school</span><h2>CS + Math</h2>
       <p>Joint honours in <b>computer science and mathematics</b> at the University of Ottawa, in the co-op program.</p>
       <dl class="kv"><dt>CGPA</dt><dd>8.82 / 10</dd><dt>honours</dt><dd>Dean's Honour List</dd><dt>admission</dt><dd>$3,000 scholarship (the max), from high school grades</dd><dt>high school</dt><dd>Sec 4 provincial exams: 98th percentile in Quebec in sci &amp; tech (97%), 84th in math (99%)</dd><dt>this term</dt><dd>data structures &amp; algorithms, math, architecture</dd><dt>speaks</dt><dd>Python · C++ · Java · TypeScript · JavaScript · SQL · Verilog</dd></dl>`},
   classmark:{name:'Classmark', d:[13,48], m:[17,50], type:'web app', status:'live',
-    proj:{tech:['Supabase','Vercel','auth-gated'], links:[['open','https://classmark.vercel.app']]},
+    proj:{tech:['React','TypeScript','Supabase','PostgreSQL'], links:[['open','https://classmark.vercel.app']]},
     sum:'See your percentile among classmates; a uOttawa email unlocks your own numbers.',
     html:`<span class="lab">web app · live</span><h2>Classmark</h2>
       <p>Classmark shows students where they stand <b>on the curve</b>, with percentiles on skills and metrics compared to their peers.</p>
       <p>Visitors only see the average student. A <b>uOttawa email</b> unlocks your own spot. It's built so more schools can be added later.</p>
-      <div class="chips"><span>Supabase</span><span>Vercel</span><span>auth-gated</span></div>
+      <p>Sign-in is a one-time code sent to a school email. <b>PostgreSQL row-level security</b> protects each student's rows, no result is shown for a group smaller than 5, and <b>84 automated tests</b> back it up.</p>
+      <div class="chips"><span>React</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span><span>Vercel</span></div>
       <div class="btns"><a class="btn" href="https://classmark.vercel.app" target="_blank" rel="noopener">open classmark ↗</a></div>`},
   goal:{name:'Goal!', d:[25,80], m:[24,74], type:'web app', status:'building',
     proj:{tech:['Node','Express','PostgreSQL','vanilla JS'], links:[]},
@@ -28,27 +29,26 @@ const N = {
     html:`<span class="lab">web app · building</span><h2>Goal!</h2>
       <p>A planning app that also <b>analyzes how you actually spent your time</b>, so you can check your goals against what you really did.</p>
       <div class="chips"><span>Node</span><span>Express</span><span>PostgreSQL</span><span>vanilla JS</span></div>`},
-  book:{name:'Order Book', d:[64,18], m:[73,20], type:'systems', status:'in progress',
-    proj:{tech:['C++','data structures','low latency'], links:[]},
-    sum:'A limit order book and matching engine in C++.',
-    html:`<span class="lab">systems · in progress</span><h2>Order book</h2>
-      <p>A <b>limit order book and matching engine in C++</b>: price-time priority, bids and asks, the spread in between. I'm making it correct first, then fast.</p>
-      <div class="chips"><span>C++</span><span>data structures</span><span>low latency</span></div>`},
+  forecast:{name:'Stock Forecaster', d:[64,18], m:[73,20], type:'ML', status:'planned',
+    proj:{tech:['machine learning'], links:[]},
+    sum:'Next up: a machine learning model that forecasts stocks.',
+    html:`<span class="lab">ML · planned</span><h2>Stock forecaster</h2>
+      <p>Next on my list: a <b>machine learning model that forecasts stock prices</b>. It takes the place of my old order book project and covers the same market ground from the ML side.</p>`},
   leet:{name:'LeetCode', d:[85,38], m:[80,42], type:'practice', status:'<span data-lc="total">63</span> solved',
     sum:'<span data-lc="total">63</span> solved and counting. Goal: every problem.',
     html:`<span class="lab">practice · ongoing</span><h2>LeetCode</h2>
       <p><b><span data-lc="total">63</span> problems solved</b>, mostly Python with some C++. Long-term goal: solve every single one. Yes, all of them.</p>
       <dl class="kv"><dt>solved</dt><dd><span data-lc="easy">53</span> easy · <span data-lc="medium">9</span> medium · <span data-lc="hard">1</span> hard</dd><dt>best streak</dt><dd><span data-lc="maxStreak">16</span> days</dd></dl>
       <div class="btns"><a class="btn ghost" href="https://leetcode.com/u/Elvya/" target="_blank" rel="noopener">profile ↗</a></div>`},
-  viralens:{name:'Viralens', d:[68,70], m:[72,64], type:'ML + web', status:'in progress',
-    proj:{tech:['audio ML','React','Leaflet','TimescaleDB'], links:[['repo','https://github.com/ElvyaAne/viralense']]},
+  viralens:{name:'ViraLens', d:[68,70], m:[72,64], type:'ML + web', status:'in progress',
+    proj:{tech:['audio ML','PostGIS','WebSockets','TimescaleDB'], links:[['repo','https://github.com/ElvyaAne/viralense']]},
     sum:'Sickness-risk heatmaps from cough detection; training my own model.',
-    html:`<span class="lab">ML + web · in progress</span><h2>Viralens</h2>
-      <p>Sickness-risk <b>heatmaps by city zone</b>, built from cough and sneeze detection on a laptop mic plus self-reported symptoms.</p>
-      <p>Started at <b>Hack the Hill</b> and still in the works: I'm training my <b>own cough-detection model</b> for it, with more coming this winter.</p>
-      <div class="chips"><span>audio ML</span><span>React</span><span>Leaflet</span><span>TimescaleDB</span></div>
+    html:`<span class="lab">ML + web · in progress</span><h2>ViraLens</h2>
+      <p>Sickness-risk <b>heatmaps by city zone</b>, built from cough and sneeze detection on a laptop mic plus self-reported symptoms. Reports roll up into a <b>500 m grid</b> with a 0 to 100 index, streamed live over WebSockets. The index reflects what people report; it isn't a validated prediction.</p>
+      <p>Started at <b>Hack the Hill</b> and still in the works: my first cough detector flagged any loud sound, so I'm training my <b>own cough-detection model</b> on labelled data, with more coming this winter.</p>
+      <div class="chips"><span>audio ML</span><span>Node + Express</span><span>TimescaleDB</span><span>PostGIS</span><span>WebSockets</span><span>Leaflet</span></div>
       <div class="btns"><a class="btn ghost" href="https://github.com/ElvyaAne/viralense" target="_blank" rel="noopener">repo ↗</a></div>`},
-  tenshi:{name:'Tenshi', d:[44,79], m:[46,71], type:'safety + hardware', status:'prize winner',
+  tenshi:{name:'Tenshi', d:[44,79], m:[46,71], type:'safety + hardware', status:'2nd place',
     proj:{tech:['Node','Vosk','Llama 3.2','TimescaleDB','Arduino'], links:[['Devpost','https://devpost.com/software/htv-b2k5st'],['repo','https://github.com/georgef166/HTVWinners']]},
     photoset:'Hack the Valley 11', photos:[['img/tenshi/kaze-2nd-place.webp',894,1200,'Project KAZE results','The Project KAZE results screen at the Hack the Valley 11 closing ceremony, showing Tenshi'],
       ['img/tenshi/team-htv.webp',1200,894,'team at Hack the Valley','The Tenshi team standing behind giant light-up HTV letters at Hack the Valley 11'],
@@ -59,7 +59,7 @@ const N = {
       <p>It stays quiet while you're fine. Miss your check-ins and a <b>server-side escalation ladder</b> texts a trusted friend your last location and a plain-English summary, then a backup contact. Only your PIN stops it, even if your phone dies. Shout "help" and the alert goes out in about <b>a second</b>.</p>
       <p>Plus a <b>necklace</b> (Arduino Uno R4 WiFi) for touch check-ins, with a buzzer, LED and countdown. Every AI model is self-hosted, audio is never stored, and location history is deleted after 7 days.</p>
       <div class="chips"><span>Node + Express</span><span>Vosk</span><span>Whisper</span><span>Llama 3.2 on Ollama</span><span>TimescaleDB</span><span>Grafana</span><span>Arduino</span><span>Vultr</span></div>
-      <dl class="kv"><dt>prize</dt><dd><b>winner</b>, Project KAZE Challenge</dd><dt>team</dt><dd>with Jasmine Kumar &amp; George Farag</dd></dl>
+      <dl class="kv"><dt>prize</dt><dd><b>2nd place</b>, Project KAZE Challenge</dd><dt>team</dt><dd>with Jasmine Kumar &amp; George Farag</dd></dl>
       <div class="btns"><a class="btn" href="https://devpost.com/software/htv-b2k5st" target="_blank" rel="noopener">devpost ↗</a><a class="btn ghost" href="https://github.com/georgef166/HTVWinners" target="_blank" rel="noopener">repo ↗</a></div>`},
   volu:{name:'Volumetric Display', d:[12,20], m:[29,14], type:'research', status:'award',
     proj:{tech:['research','3D displays','Expo-sciences'], links:[]},
@@ -73,7 +73,7 @@ const N = {
     proj:{tech:['design','responsive','Vercel'], links:[["Cecilia's site",'https://portfolio-website-cecilia-jammoul.vercel.app/'],["Stella's site",'https://stella-steinberg-portfolio.vercel.app/stella.html']]},
     sum:'I build websites for other people too, like Cecilia’s and Stella’s portfolios.',
     html:`<span class="lab">web design · client work</span><h2>I build websites</h2>
-      <p>I also <b>design and build websites for other people</b>, each with its own theme.</p>
+      <p>I also <b>design and build websites for other people</b>, each with its own theme. So far I have made portfolio sites and resumes for 8 student clients.</p>
       <p><b>Cecilia Jammoul</b>, electrical engineering at uOttawa: a radio theme, with channels for each section, a "Vol. 1" masthead and an "end of signal" footer.</p>
       <p><b>Stella Steinberg</b>, electrical engineering at uOttawa: an electronics bench, with oscilloscope readouts, datasheet tags and "designed to conduct" to sign off.</p>
       <div class="chips"><span>design</span><span>responsive</span><span>Vercel</span></div>
@@ -83,21 +83,21 @@ const N = {
     html:`<span class="lab">community · Co-founder</span><h2>Google Developer Group</h2>
       <p>I <b>Co-founded and organize</b> the <b>Google Developer Group (GDG) on Campus</b> at the University of Ottawa, a student community for people who like building things with tech.</p>
       <dl class="kv"><dt>club</dt><dd>GDG on Campus</dd><dt>where</dt><dd>University of Ottawa</dd><dt>role</dt><dd><b>Co-founder</b> &amp; organizer</dd></dl>`},
-  hacks:{name:'hackathons', d:[84,80], m:[50,88], type:'events', status:'winner',
-    sum:'Hack the Hill, then a win at Hack the Valley 11.',
+  hacks:{name:'hackathons', d:[84,80], m:[50,88], type:'events', status:'2nd place',
+    sum:'Hack the Hill, then 2nd place at Hack the Valley 11.',
     html:`<span class="lab">events</span><h2>Hackathons</h2>
       <p>Each one gets its own star. Click through to them.</p>
-      <dl class="kv"><dt>Sep 2026</dt><dd>Hack the Hill, Ottawa</dd><dt>Oct 2026</dt><dd>Hack the Valley 11, UTSC: <b>won</b></dd></dl>`},
-  hth:{name:'Hack the Hill', d:[95,62], m:[78,76], type:'hackathon', status:'Viralens',
-    sum:'Ottawa, Sep 2026. Where Viralens was born.',
+      <dl class="kv"><dt>Sep 2026</dt><dd>Hack the Hill, Ottawa</dd><dt>Oct 2026</dt><dd>Hack the Valley 11, UTSC: <b>2nd place</b></dd></dl>`},
+  hth:{name:'Hack the Hill', d:[95,62], m:[78,76], type:'hackathon', status:'ViraLens',
+    sum:'Ottawa, Sep 2026. Where ViraLens was born.',
     html:`<span class="lab">hackathon · Sep 2026</span><h2>Hack the Hill</h2>
-      <p>A hackathon in <b>Ottawa</b>, and where <b>Viralens</b> was born: sickness-risk heatmaps from cough and sneeze detection.</p>
-      <dl class="kv"><dt>when</dt><dd>Sep 2026</dd><dt>where</dt><dd>Ottawa</dd><dt>built</dt><dd>Viralens</dd></dl>`},
-  htv:{name:'Hack the Valley', d:[68,93], m:[22,90], type:'hackathon', status:'won',
-    sum:'UTSC, Oct 2026. Won a prize with Tenshi, an "are you okay?" safety net.',
-    html:`<span class="lab">hackathon · winner</span><h2>Hack the Valley 11</h2>
-      <p><b>Won</b> at Hack the Valley 11 at UTSC with <b>Tenshi</b>, an "are you okay?" safety net for people who can't ask for help.</p>
-      <dl class="kv"><dt>when</dt><dd>Oct 2026</dd><dt>where</dt><dd>UTSC, Toronto</dd><dt>built</dt><dd>Tenshi</dd><dt>result</dt><dd><b>won</b> the Project KAZE Challenge</dd></dl>`},
+      <p>A hackathon in <b>Ottawa</b>, and where <b>ViraLens</b> was born: sickness-risk heatmaps from cough and sneeze detection.</p>
+      <dl class="kv"><dt>when</dt><dd>Sep 2026</dd><dt>where</dt><dd>Ottawa</dd><dt>built</dt><dd>ViraLens</dd></dl>`},
+  htv:{name:'Hack the Valley', d:[68,93], m:[22,90], type:'hackathon', status:'2nd place',
+    sum:'UTSC, Oct 2026. 2nd place with Tenshi, an "are you okay?" safety net.',
+    html:`<span class="lab">hackathon · 2nd place</span><h2>Hack the Valley 11</h2>
+      <p>Took <b>2nd place</b> in the Project KAZE Challenge at Hack the Valley 11 at UTSC with <b>Tenshi</b>, an "are you okay?" safety net for people who can't ask for help.</p>
+      <dl class="kv"><dt>when</dt><dd>Oct 2026</dd><dt>where</dt><dd>UTSC, Toronto</dd><dt>built</dt><dd>Tenshi</dd><dt>result</dt><dd><b>2nd place</b>, Project KAZE Challenge</dd></dl>`},
   intern:{name:'summer 2027', d:[50,8], m:[50,8], type:'wish', status:'looking',
     sum:'Looking for a software or ML/AI internship.',
     html:`<span class="lab">the wish</span><h2>Summer 2027</h2>
@@ -109,14 +109,14 @@ const E = [
   ['uottawa','classmark','Classmark launched at uOttawa'],
   ['classmark','goal','both apps measure you honestly'],
   ['me','goal','I plan everything'],
-  ['uottawa','book','half math, half systems brain'],
-  ['book','leet','same muscles: C++ and data structures'],
+  ['uottawa','forecast','the math side, put to work'],
+  ['forecast','viralens','another ML rabbit hole'],
   ['leet','intern','the grind has a destination'],
     ['me','viralens','my first ML rabbit hole'],
   ['viralens','hth','born at Hack the Hill'],
   ['hacks','hth','Sep 2026, Ottawa'],
-  ['hacks','htv','Oct 2026, the win'],
-  ['htv','tenshi','built (and won) at Hack the Valley'],
+  ['hacks','htv','Oct 2026, 2nd place'],
+  ['htv','tenshi','built (and placed) at Hack the Valley'],
   ['viralens','tenshi','both listen for trouble'],
   ['hacks','intern','where I learn fastest'],
   ['uottawa','intern','co-op makes it possible'],
@@ -137,7 +137,7 @@ const CATS = {
   practice:{label:'Practice', c:'#cfe8ff'},
   next:{label:'Next', c:'#ddd3ff'}
 };
-const CAT = {uottawa:'school', classmark:'projects', goal:'projects', book:'projects', viralens:'projects', tenshi:'projects', volu:'projects', web:'projects',
+const CAT = {uottawa:'school', classmark:'projects', goal:'projects', forecast:'projects', viralens:'projects', tenshi:'projects', volu:'projects', web:'projects',
   leet:'practice', gdg:'clubs', hacks:'hackathons', hth:'hackathons', htv:'hackathons', intern:'next'};
 let filt = null;
 
@@ -278,7 +278,7 @@ tabsEl.addEventListener('click', e => {
 });
 bodyEl.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) visit(g.dataset.go, true); });
 
-const quips = { classmark:'one of my favorite builds', book:'ooh, the fast one', viralens:'listen closely… *cough*', intern:'make a wish ✦', leet:'and counting!', hacks:'collecting these ✦', hth:'Ottawa, home turf', htv:'fresh off a win ✦', tenshi:'don’t die on us :D', goal:'goals, but honest', uottawa:'home base', gdg:'hello, world ✦', me:'origin star ✦' };
+const quips = { classmark:'one of my favorite builds', forecast:'no promises on returns', viralens:'listen closely… *cough*', intern:'make a wish ✦', leet:'and counting!', hacks:'collecting these ✦', hth:'Ottawa, home turf', htv:'fresh off the podium ✦', tenshi:'don’t die on us :D', goal:'goals, but honest', uottawa:'home base', gdg:'hello, world ✦', me:'origin star ✦' };
 let pendingTab = null, landedId = null;
 const winEl = document.getElementById('win');
 function visit(id, fromNote){
@@ -450,13 +450,13 @@ document.getElementById('catalogue').addEventListener('click', e => { const li =
 document.getElementById('catalogue').addEventListener('keydown', e => { if (e.key==='Enter'){ const li = e.target.closest('li'); if (li) li.click(); } });
 
 
-const PROJ = ['tenshi','classmark','viralens','goal','book','volu','web'].filter(id => N[id]);
+const PROJ = ['tenshi','classmark','viralens','goal','forecast','volu','web'].filter(id => N[id]);
 const pshelf = document.getElementById('pshelf');
 if (pshelf){
-  const SIZE = {tenshi:1, classmark:.92, volu:.82, web:.74, viralens:.74, goal:.62, book:.62};
+  const SIZE = {tenshi:1, classmark:.92, volu:.82, web:.74, viralens:.74, goal:.62, forecast:.62};
   const ray = '<svg class="ps-ray%" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-50C6-8 8-6 50 0C8 6 6 8 0 50C-6 8-8 6-50 0C-8-6-6-8 0-50Z"/></svg>';
   const EASE = 'cubic-bezier(.2,.8,.2,1)';
-  const kind = n => /prize|award|winner/.test(n.status) ? 'award' : n.status === 'live' ? 'live' : 'forming';
+  const kind = n => /prize|award|winner|place/.test(n.status) ? 'award' : n.status === 'live' ? 'live' : 'forming';
   const S = PROJ.map((id, i) => {
     const n = N[id], k = kind(n), b = document.createElement('button');
     b.type = 'button'; b.className = 'pstar ' + k; b.dataset.id = id; b.setAttribute('aria-expanded', 'false');
@@ -573,6 +573,8 @@ function toProjects(){ view('projects'); sky.scrollIntoView({behavior:reduce?'au
 document.querySelectorAll('a[href="#projects"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toProjects(); history.replaceState(null, '', '#projects'); }));
 document.querySelectorAll('a[href="#constellation"]').forEach(a => a.addEventListener('click', () => view('sky')));
 if (location.hash === '#projects') view('projects');
+// project index above the sky: "its star" opens that star's note
+document.querySelectorAll('[data-star]').forEach(b => b.addEventListener('click', () => { filt = null; view('sky'); focus(); mark(); visit(b.dataset.star, true); stage.scrollIntoView({behavior:reduce?'auto':'smooth', block:'center'}); }));
 
 
 const fmt = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit',hour12:false});
