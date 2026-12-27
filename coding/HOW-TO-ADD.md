@@ -2,7 +2,7 @@
 
 Everything on the Coding notes pages comes from one file: `coding/topics.json`.
 Edit it on GitHub (pencil icon), commit, and the site updates in a minute or two.
-Every topic already has a card. Until a topic has pages, its card says "pages coming soon" and its page shows a "Still in the notebook" placeholder.
+The page looks like a code editor: each topic is a file (`<id>.md`) in the sidebar, sorted into folders by its `tag`. Until a topic has pages, its file is faded, says "empty", and opens to a "still in the notebook" placeholder.
 
 ## 1. Upload the pages
 
@@ -31,13 +31,13 @@ Find the topic in `coding/topics.json` (ids: `html`, `css`, `javascript`, `ruby-
 }
 ```
 
-- `id` is the topic's web address: this one lives at `coding/topic.html?t=git`. Lowercase, no spaces.
+- `id` is the topic's web address and file name: this one opens at `coding/#git` and shows as `git.md`. Lowercase, no spaces. (Old `coding/topic.html?t=git` links still work.) To show a different file name, add `"file": "git-and-github.md"`.
 - `tag`, `when`, `blurb` and `thoughts` are all optional.
-- `"together": true` marks notes that cover two things in one set (like Ruby + C++); the card says "one set of notes".
-- The first page becomes the card's cover. To use a different picture, add `"cover": "files/git/page-03.jpg"`.
+- `tag` is the folder the file sits in (spaces become dashes, so "interview prep" is `interview-prep/`). Folders appear in the order their first topic is listed.
 - A page can carry its own caption: `{ "file": "files/git/page-01.jpg", "caption": "merge vs rebase" }`.
-- Topics show in the order they're listed.
-- `documents` works like the class notes: `{ "title": "All pages", "file": "files/git/git-notes.pdf", "note": "6 pages" }` for a PDF or a link.
+- Topics show in the order they're listed. The page opens on the last topic that has pages, unless the link names one.
+- `thoughts` shows under `// what I thought of it`; pages show as a strip you can click to flip through.
+- `documents` show as `import` lines, like the class notes: `{ "title": "All pages", "file": "files/git/git-notes.pdf", "note": "6 pages" }` for a PDF or a link.
 
 ## NeetCode 150
 
