@@ -77,9 +77,12 @@ function list(courses){
   if (!courses.length){ el.innerHTML = '<p class="empty">No courses yet.</p>'; return; }
   const groups = new Map();
   for (const c of courses){ const p = parseTerm(c.term), k = p ? `${p.y}|${p.s}` : ''; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(c); }
+  // Books on each shelf go in alphabetical order by course code.
+  const abc = (a, b) => String(a.code||a.name||'').localeCompare(String(b.code||b.name||''), 'en', {numeric:true});
+  for (const cs of groups.values()) cs.sort(abc);
   const soon = new Map();
   for (const u of courses.upcoming || []){ const p = parseTerm(u.term); if (p){ const k = `${p.y}|${p.s}`; soon.set(k, u.note); if (!groups.has(k)) groups.set(k, []); } }
-  if (groups.size === 1 && groups.has('')){ el.classList.add('library'); el.innerHTML = `<section class="term-group">${shelf(courses, 'Courses')}</section>`; wire(el); return; }
+  if (groups.size === 1 && groups.has('')){ el.classList.add('library'); el.innerHTML = `<section class="term-group">${shelf(courses.slice().sort(abc), 'Courses')}</section>`; wire(el); return; }
   const order = k => { if (!k) return Infinity; const [y, t] = k.split('|'); return +y*3 + SEASON[t.toLowerCase()]; };
   const keys = [...groups.keys()].sort((a, b) => order(a) - order(b));
   el.classList.add('timeline', 'library');
