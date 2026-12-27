@@ -281,8 +281,20 @@
       "name": "Data Structures and Algorithms",
       "term": "Year 2 - Fall",
       "blurb": "Trees, hashing, sorting, graphs and string matching, with a first look at complexity.",
-      "comments": [],
-      "documents": []
+      "comments": [
+        {
+          "date": "2026-12-26",
+          "title": "Java, data types and a little LeetCode",
+          "text": "What I liked about it was that it gave me context as to how Java was useful, especially compared to a language like Python.\n\nIn this course I learned how to go about creating different abstract data types as well as just implementing very well known ones. On top of that, it helped me a little bit for LeetCode, because I was able to brainstorm solutions to different problems through this course, since the task of \"teacher\" wasn't assigned to me and I had a bit more brain power to use."
+        }
+      ],
+      "documents": [
+        {
+          "title": "Data structures notes",
+          "file": "files/csi2110/csi2110-notes.pdf",
+          "note": "7 pages (18 MB)."
+        }
+      ]
     },
     {
       "id": "mat2771",
@@ -299,8 +311,25 @@
       "name": "Multivariable Calculus",
       "term": "Year 2 - Fall",
       "blurb": "Derivatives as linear maps, multiple integrals, and the theorems of Green, Stokes and Gauss. Taken in French (Calcul différentiel de plusieurs variables).",
-      "comments": [],
-      "documents": []
+      "comments": [
+        {
+          "date": "2026-12-26",
+          "title": "Theory I could see the use of",
+          "text": "Once again, one of my favourite parts of math is when I can see how it applies in real life. This course was very theoretical and didn't contain as many application problems, but through learning, it was very obvious to me how this could be useful, which essentially pushed me to take it seriously and understand it thoroughly.\n\nI also very much liked the way my professor explained things. It's always great to have a professor that cares about what they do and their work."
+        },
+        {
+          "date": "2026-12-26",
+          "title": "Where this shows up in real life",
+          "text": "**Gradients:** machine learning models are trained by gradient descent, which follows the gradient downhill on an error surface with millions of variables.\n\n**Linear approximation:** tangent planes estimate how much a small measurement error in each input changes a result, which is how engineers and scientists propagate error.\n\n**Lagrange multipliers:** optimizing under a constraint, like getting the most out of a fixed budget in economics or the strongest shape from a fixed amount of material.\n\n**Multiple integrals:** volume, mass and centre of mass of 3D objects, and probabilities from joint distributions.\n\n**Line integrals:** the work a force does moving something along a path.\n\n**Green, Stokes and Gauss:** how much fluid flows through a surface, which is behind airflow and weather models, and the language Maxwell's equations of electricity and magnetism are written in."
+        }
+      ],
+      "documents": [
+        {
+          "title": "Multivariable calculus notes",
+          "file": "files/mat2522/mat2522-notes.pdf",
+          "note": "15 pages, in French. Large file (48 MB), may take a moment to open."
+        }
+      ]
     },
     {
       "id": "mat2541",
