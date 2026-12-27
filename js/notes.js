@@ -18,21 +18,21 @@ const N = {
     proj:{tech:['Supabase','Vercel','auth-gated'], links:[['open','https://classmark.vercel.app']]},
     sum:'See your percentile among classmates; a uOttawa email unlocks your own numbers.',
     html:`<span class="lab">web app · live</span><h2>Classmark</h2>
-      <p>Where do you actually stand? Classmark puts students <b>on the curve</b>: percentiles on skills and metrics against their peers.</p>
-      <p>Visitors only see the average student. A <b>uOttawa email</b> unlocks your own spot. Built to expand to more schools.</p>
+      <p>Classmark shows students where they stand <b>on the curve</b>, with percentiles on skills and metrics compared to their peers.</p>
+      <p>Visitors only see the average student. A <b>uOttawa email</b> unlocks your own spot. It's built so more schools can be added later.</p>
       <div class="chips"><span>Supabase</span><span>Vercel</span><span>auth-gated</span></div>
       <div class="btns"><a class="btn" href="https://classmark.vercel.app" target="_blank" rel="noopener">open classmark ↗</a></div>`},
   goal:{name:'Goal!', d:[25,80], m:[24,74], type:'web app', status:'building',
     proj:{tech:['Node','Express','PostgreSQL','vanilla JS'], links:[]},
     sum:'A planner that analyzes how you actually spent your time.',
     html:`<span class="lab">web app · building</span><h2>Goal!</h2>
-      <p>A planning app that also <b>analyzes how you actually spent your time</b>, so a goal gets honest feedback instead of a checkbox.</p>
+      <p>A planning app that also <b>analyzes how you actually spent your time</b>, so you can check your goals against what you really did.</p>
       <div class="chips"><span>Node</span><span>Express</span><span>PostgreSQL</span><span>vanilla JS</span></div>`},
   book:{name:'Order Book', d:[64,18], m:[73,20], type:'systems', status:'in progress',
     proj:{tech:['C++','data structures','low latency'], links:[]},
     sum:'A limit order book and matching engine in C++.',
     html:`<span class="lab">systems · in progress</span><h2>Order book</h2>
-      <p>A <b>limit order book and matching engine in C++</b>: price-time priority, bids and asks, the spread in between. Correct first, then fast.</p>
+      <p>A <b>limit order book and matching engine in C++</b>: price-time priority, bids and asks, the spread in between. I'm making it correct first, then fast.</p>
       <div class="chips"><span>C++</span><span>data structures</span><span>low latency</span></div>`},
   leet:{name:'LeetCode', d:[85,38], m:[80,42], type:'practice', status:'<span data-lc="total">63</span> solved',
     sum:'<span data-lc="total">63</span> solved and counting. Goal: every problem.',
@@ -73,7 +73,7 @@ const N = {
     proj:{tech:['design','responsive','Vercel'], links:[["Cecilia's site",'https://portfolio-website-cecilia-jammoul.vercel.app/'],["Stella's site",'https://stella-steinberg-portfolio.vercel.app/stella.html']]},
     sum:'I build websites for other people too, like Cecilia’s and Stella’s portfolios.',
     html:`<span class="lab">web design · client work</span><h2>I build websites</h2>
-      <p>Not just my own: I also <b>design and build websites for other people</b>, each with its own theme.</p>
+      <p>I also <b>design and build websites for other people</b>, each with its own theme.</p>
       <p><b>Cecilia Jammoul</b>, electrical engineering at uOttawa: a radio theme, with channels for each section, a "Vol. 1" masthead and an "end of signal" footer.</p>
       <p><b>Stella Steinberg</b>, electrical engineering at uOttawa: an electronics bench, with oscilloscope readouts, datasheet tags and "designed to conduct" to sign off.</p>
       <div class="chips"><span>design</span><span>responsive</span><span>Vercel</span></div>

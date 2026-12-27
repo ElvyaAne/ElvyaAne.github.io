@@ -114,7 +114,7 @@
       "code": "MAT 1320",
       "name": "Calculus I",
       "term": "Year 1 - Winter",
-      "blurb": "Limits, derivatives and integrals, and all the problems they let you solve.",
+      "blurb": "Limits, derivatives and integrals, and how to use them to solve problems.",
       "comments": [
         {
           "date": "2026-11-04",
@@ -217,7 +217,7 @@
       "code": "CSI 2101",
       "name": "Discrete Structures",
       "term": "Year 1 - Summer",
-      "blurb": "Discrete math, continued: deeper topics with a programming layer, including encryption.",
+      "blurb": "More discrete math, going deeper, with some programming and encryption.",
       "comments": [
         {
           "date": "2026-11-04",
@@ -238,7 +238,7 @@
       "code": "MAT 1341",
       "name": "Introduction to Linear Algebra",
       "term": "Year 1 - Summer",
-      "blurb": "Vectors, lines and planes, subspaces, span, matrices: the language of optimization.",
+      "blurb": "Vectors, lines and planes, subspaces, span and matrices.",
       "comments": [
         {
           "date": "2026-11-04",
