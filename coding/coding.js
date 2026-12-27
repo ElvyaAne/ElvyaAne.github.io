@@ -112,7 +112,7 @@ function open(id, focus){
     + '<div class="ln"></div>'
     + (has(t) ? '' : EMPTY)
     + (t.thoughts ? `<div class="ln cm">// what I thought of it</div><div class="th">${paras(t.thoughts)}</div><div class="ln"></div>` : '')
-    + (ps.length ? `<div class="ln cm">// the pages · click one to flip through</div>
+    + (ps.length ? `<div class="ln cm">// the pages, click one to flip through</div>
         <ol class="pages">${ps.map((p, i) => `<li><a href="${esc(safeUrl(p.file))}" target="_blank" rel="noopener">
           <img src="${esc(safeUrl(p.file))}" alt="${esc(p.alt || `${t.title}, page ${i + 1}`)}" loading="lazy"><span class="pn">${esc(p.caption || `page ${i + 1}`)}</span></a></li>`).join('')}</ol><div class="ln"></div>` : '')
     + (ds.length ? ds.map(d => { const u = d.file || d.url || '#';

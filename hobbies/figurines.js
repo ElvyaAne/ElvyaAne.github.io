@@ -32,7 +32,7 @@ const H = [
     <path d="M38 14v72M62 14v72M14 38h72M14 62h72" stroke="rgba(234,244,255,.55)" stroke-width="2"/>
     <g font-family="Fraunces,Georgia,serif" font-size="17" fill="#eaf4ff" text-anchor="middle"><text x="26" y="32">5</text><text x="74" y="32">3</text><text x="50" y="56" class="tw">9</text><text x="26" y="80">7</text><text x="74" y="80" class="tw2">1</text></g></g>
     <circle class="f-trophy" cx="84" cy="16" r="8" fill="#ffd9a8"/>`},
-  {name:'Dance', status:'tap · jazz · ballet', s:.95, svg:`
+  {name:'Dance', status:'tap, jazz, ballet', s:.95, svg:`
     <g class="f-dance" ${S}><circle cx="50" cy="20" r="8" ${F}/><path d="M50 28v26"/><path class="arm" d="M50 34 30 22M50 34 70 22"/>
     <path d="M36 54q14-8 28 0q-14 6-28 0z" ${F}/><path d="M50 56 46 84M50 56 64 76 74 70"/></g>`},
   {name:'Music & poetry', status:'songs, slam, singing', s:.9, svg:`

@@ -58,7 +58,7 @@ const N = {
       <p><i>"Don't die on us :D"</i> A <b>dead man's switch for nights out</b>, for when you can't ask for help: a spiked drink, a dead phone.</p>
       <p>It stays quiet while you're fine. Miss your check-ins and a <b>server-side escalation ladder</b> texts a trusted friend your last location and a plain-English summary, then a backup contact. Only your PIN stops it, even if your phone dies. Shout "help" and the alert goes out in about <b>a second</b>.</p>
       <p>Plus a <b>necklace</b> (Arduino Uno R4 WiFi) for touch check-ins, with a buzzer, LED and countdown. Every AI model is self-hosted, audio is never stored, and location history is deleted after 7 days.</p>
-      <div class="chips"><span>Node + Express</span><span>Vosk</span><span>Whisper</span><span>Llama 3.2 · Ollama</span><span>TimescaleDB</span><span>Grafana</span><span>Arduino</span><span>Vultr</span></div>
+      <div class="chips"><span>Node + Express</span><span>Vosk</span><span>Whisper</span><span>Llama 3.2 on Ollama</span><span>TimescaleDB</span><span>Grafana</span><span>Arduino</span><span>Vultr</span></div>
       <dl class="kv"><dt>prize</dt><dd><b>winner</b>, Project KAZE Challenge</dd><dt>team</dt><dd>with Jasmine Kumar &amp; George Farag</dd></dl>
       <div class="btns"><a class="btn" href="https://devpost.com/software/htv-b2k5st" target="_blank" rel="noopener">devpost ↗</a><a class="btn ghost" href="https://github.com/georgef166/HTVWinners" target="_blank" rel="noopener">repo ↗</a></div>`},
   volu:{name:'Volumetric Display', d:[12,20], m:[29,14], type:'research', status:'award',
@@ -261,7 +261,7 @@ function renderWin(animate){
   pathEl.textContent = `~/sky/${slug(active)}.md`;
   const links = E.filter(e => e[0]===active || e[1]===active);
   const back = links.map(([a,b,why]) => { const o = a===active ? b : a; return `<button class="backlink" data-go="${o}"><b>[[${slug(o)}]]</b><span>${why}</span></button>`; }).join('');
-  bodyEl.innerHTML = N[active].html + `<div class="back"><span class="lab">linked notes · ${links.length}</span>${back}</div>`;
+  bodyEl.innerHTML = N[active].html + `<div class="back"><span class="lab">linked notes (${links.length})</span>${back}</div>`;
   bodyEl.scrollTop = 0;
   bodyEl.querySelectorAll('[data-addr]').forEach(wireCopy);
   if (window.__fillLC) window.__fillLC();
@@ -478,7 +478,7 @@ if (pshelf){
     info.hidden = false;
     const ph = N[id].photos;
     info.innerHTML = `<button class="pback" type="button">← all projects</button>${N[id].html}`
-      + (ph ? `<section class="pgal" aria-label="${N[id].name} photos"><span class="lab">✦ photos · ${N[id].photoset || ph.length + ' shots'}</span><div class="pgal-grid">`
+      + (ph ? `<section class="pgal" aria-label="${N[id].name} photos"><span class="lab">✦ photos${N[id].photoset ? ' from ' + N[id].photoset : ', ' + ph.length + ' shots'}</span><div class="pgal-grid">`
         + ph.map(([src, w, h, cap, alt], k) => `<button type="button" class="pgal-ph${h > w ? ' tall' : ''}" data-k="${k}" style="--ar:${w}/${h}" aria-label="enlarge photo: ${cap}"><img src="${src}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"><span>${cap}</span></button>`).join('')
         + '</div></section>' : '')
       + `<button class="psky" type="button">see it in the sky ✦</button>`;

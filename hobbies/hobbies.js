@@ -90,7 +90,7 @@ function startClock(){ clearInterval(timer); t0 = Date.now(); clock.textContent 
 function fresh(){
   P = make(LEVELS[level]); cur = P.g.slice(); done = false; sel = -1;
   root.classList.remove('solved');
-  info.textContent = `${level} · ${P.g.filter(Boolean).length} clues`;
+  info.textContent = `${level}, ${P.g.filter(Boolean).length} clues`;
   startClock(); paint();
 }
 function paint(){

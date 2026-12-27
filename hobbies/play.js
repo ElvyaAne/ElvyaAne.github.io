@@ -97,7 +97,7 @@ const onScreen = (node, fn) => { let on = false; new IntersectionObserver(es => 
   const pts = arr => arr.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
   function pose(t){
     const s = P[style], n = s.keys.length, f = reduce ? 0 : (t - t0) / s.ms, i = Math.floor(f) % n, e = f - Math.floor(f), sm = e*e*(3-2*e);
-    if (i !== step){ step = i; info.textContent = `${s.name} · ${s.move[i]}`; }
+    if (i !== step){ step = i; info.textContent = `${s.name}: ${s.move[i]}`; }
     let p = solve(mix(s.keys[i], s.keys[(i+1) % n], sm));
     if (from){ const k = Math.min(1, (t - switchT) / 350); p = lerp(from, p, k*k*(3-2*k)); if (k >= 1) from = null; }
     return p;
@@ -138,7 +138,7 @@ const onScreen = (node, fn) => { let on = false; new IntersectionObserver(es => 
   const N = 23, bars = [], wave = el('g', {filter:'url(#mg)'}, svg);
   for (let i = 0; i < N; i++) bars.push(el('line', {x1:22 + i*7, x2:22 + i*7, y1:166, y2:166, stroke:'#b8daff', 'stroke-width':3, 'stroke-linecap':'round'}, wave));
   let amp = 0, hl = null, playing = 0;
-  const lines = {A:'poetry · a slam piece in Sec 4, then just for me', B:'singing · the other half of it', mid:'songs · where poetry and singing meet'};
+  const lines = {A:'poetry: a slam piece in Sec 4, then just for me', B:'singing, the other half of it', mid:'songs, where poetry and singing meet'};
   info.textContent = lines.mid;
   const pick = k => { hl = k; info.textContent = lines[k];
     A.setAttribute('fill-opacity', k === 'A' ? .22 : .08); B.setAttribute('fill-opacity', k === 'B' ? .22 : .08); mid.setAttribute('fill-opacity', k === 'mid' ? .35 : .12); };
@@ -175,7 +175,7 @@ const onScreen = (node, fn) => { let on = false; new IntersectionObserver(es => 
   let W, H, laps = 0, pos = 0, dir = 1, speed = .0045, ripples = [];
   function size(){ const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W*dpr; cv.height = H*dpr; x.setTransform(dpr,0,0,dpr,0,0); }
   const results = () => laps < 2 ? 0 : Math.min(1, ((laps - 1) / 12) ** 1.6);
-  function say(){ const r = results(); info.textContent = `lap ${laps} · ` + (r === 0 ? 'no results yet, keep going' : r < 1 ? 'starting to show' : 'hard to ignore now ✦'); }
+  function say(){ const r = results(); info.textContent = `lap ${laps}: ` + (r === 0 ? 'no results yet, keep going' : r < 1 ? 'starting to show' : 'hard to ignore now ✦'); }
   cv.addEventListener('click', e => { const r = cv.getBoundingClientRect(); ripples.push({x:e.clientX - r.left, y:e.clientY - r.top, t:0}); });
   chips(root, k => { speed = k === 'race' ? .0075 : .0032; });
   root.querySelector('[data-k="reset"]').addEventListener('click', () => { laps = 0; pos = 0; dir = 1; say(); });
@@ -250,10 +250,10 @@ const onScreen = (node, fn) => { let on = false; new IntersectionObserver(es => 
     for (const [w, h, c] of sizes) while (side >= w - 1e-9){ side -= w;
       for (const s of [-1, 1]) el('rect', {x: s < 0 ? 56 - i*7 : 140 + i*7, y:100 - h/2, width:5, height:h, rx:1.6, fill: done ? '#ffd9a8' : c, 'fill-opacity': done ? .95 : .8}, plates);
       i++; }
-    big.textContent = `${kg} kg`; sub.textContent = done ? 'GOAL HIT · BE PROUD' : `${goal - kg} KG TO YOUR GOAL`;
+    big.textContent = `${kg} kg`; sub.textContent = done ? 'GOAL HIT. BE PROUD' : `${goal - kg} KG TO YOUR GOAL`;
     prog.setAttribute('width', (140 * Math.min(1, (kg - BAR)/(goal - BAR))).toFixed(1)); prog.setAttribute('fill', done ? '#ffd9a8' : '#b8daff');
     lift.style.transition = reduce ? 'none' : 'transform .5s cubic-bezier(.3,1.6,.5,1)'; lift.style.transform = done ? 'translateY(-14px)' : 'none';
-    info.textContent = done ? `goal of ${goal} hit ✦ set a new one` : `goal ${goal} · the bar alone is ${BAR}`;
+    info.textContent = done ? `goal of ${goal} hit ✦ set a new one` : `goal ${goal}, and the bar alone is ${BAR}`;
   }
   chips(root, k => { goal = +k; draw(); });
   draw();
@@ -268,7 +268,7 @@ const onScreen = (node, fn) => { let on = false; new IntersectionObserver(es => 
   const center = el('circle', {cx:100, cy:96, r:0, fill:'#eaf4ff'}, nodeG);
   const ctext = el('text', {x:100, y:116, 'text-anchor':'middle', 'font-size':7}, svg);
   let nodes = [], ideas = 0, posted = false, timers = [];
-  const say = () => info.textContent = posted ? `${nodes.length} ${nodes.length === 1 ? 'stranger' : 'strangers'} talking · ${ideas} new ${ideas === 1 ? 'idea' : 'ideas'}` : 'nothing posted yet';
+  const say = () => info.textContent = posted ? `${nodes.length} ${nodes.length === 1 ? 'stranger' : 'strangers'} talking, ${ideas} new ${ideas === 1 ? 'idea' : 'ideas'}` : 'nothing posted yet';
   function spark(x0, y0){ if (reduce) return; const s = el('text', {x:x0, y:y0, 'text-anchor':'middle', 'font-size':8}, sparkG); s.textContent = '✦'; s.style.fill = '#ffd9a8';
     s.animate([{transform:'translateY(0)', opacity:1}, {transform:'translateY(-16px)', opacity:0}], {duration:1100, easing:'ease-out'}).onfinish = () => s.remove(); }
   function join(){
@@ -324,7 +324,7 @@ const onScreen = (node, fn) => { let on = false; new IntersectionObserver(es => 
       const p = el('path', {d:SHAPES[v](S*.32), fill:COLS[v], transform:`translate(${x.toFixed(1)} ${y.toFixed(1)})`, 'data-i':i}, g);
       if (pop && pop.has(i) && !reduce) p.animate([{opacity:0, transform:`translate(${x}px, ${y - 14}px)`}, {opacity:1, transform:`translate(${x}px, ${y}px)`}], {duration:260, easing:'ease-out'}); });
     if (sel >= 0){ selR.setAttribute('x', (sel%N*S + 2).toFixed(1)); selR.setAttribute('y', ((sel/N|0)*S + 2).toFixed(1)); selR.setAttribute('opacity', 1); } else selR.setAttribute('opacity', 0); }
-  const say = msg => info.textContent = msg || `my level: 4400 · your score: ${score}`;
+  const say = msg => info.textContent = msg || `my level: 4400, your score: ${score}`;
   const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
   async function resolve(){ let chain = 0, m;
     while ((m = runs()).size){ chain++; score += m.size * chain;

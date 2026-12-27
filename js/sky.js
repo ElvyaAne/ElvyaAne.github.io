@@ -200,7 +200,7 @@ ridge.addEventListener('pointermove', e => {
   if (hi) hi.setAttribute('r', hi.dataset.r);
   hi = ridge.querySelector(`circle[data-i="${best.i}"]`); hi.dataset.r = hi.dataset.r || hi.getAttribute('r'); hi.setAttribute('r', 6);
   const br = box.getBoundingClientRect(), cr = hi.getBoundingClientRect();
-  tip.textContent = `peak ${best.i+1} · ${best.kind}${best.i===firstHard ? ' · the first summit' : best.i===firstMed ? ' · first medium!' : ''}`;
+  tip.textContent = `peak ${best.i+1}: ${best.kind}${best.i===firstHard ? ', the first summit' : best.i===firstMed ? ', first medium!' : ''}`;
   tip.style.transform = `translate(${Math.min(br.width-170, Math.max(0, cr.left-br.left-30))}px,${cr.top-br.top-34}px)`; tip.style.opacity = 1;
 });
 ridge.addEventListener('pointerleave', () => { tip.style.opacity = 0; if (hi) hi.setAttribute('r', hi.dataset.r); });
